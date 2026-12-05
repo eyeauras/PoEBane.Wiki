@@ -67,7 +67,8 @@ Look up a skill by Name or InternalId, ignoring case; also available as Skills[n
 in this collection's weapon set; a skill bound to no set is in both.
 Dread Banner accepts "DreadBannerPlayer" or its actual InternalId "dread_banner" (not "dread_banner_player").
 Missing identifiers have Exists=false. So do unresolved ones, whose CanUseSkill and CanBeUsedInUi
-are null: several copies match, a copy's weapon set is unknown, or this tick's skills were not read.
+are null: several copies match, a copy's weapon set is unknown, or this tick's skills were
+not read completely.
 
 **@keywords**
 
@@ -106,7 +107,7 @@ Current: SkillInfo | null;
 ```
 
 Skill the actor is currently using; Exists=false when no skill is in use, null when this frame has
-no Actor snapshot or this tick's skills were not read.
+no Actor snapshot, this tick's skills were not read or the skill was not read completely.
 
 **@keywords**
 

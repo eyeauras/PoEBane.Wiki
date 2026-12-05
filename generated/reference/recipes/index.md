@@ -281,7 +281,7 @@ OnTimer(100)
 ```ts
 // Requires AutoFollow and a leader with a known distance. Random uses standard JavaScript.
 OnTimer(100)
-  .If(() => Ai.IsActive(Poe2Behavior.AutoFollow)
+  .If(() => Follow.AutoFollowActive === true
     && (Party.Leader?.DistanceToPlayer ?? 0) > 500)
   .Do(() => {
     Input.KeyDown(Key.Space);
@@ -306,7 +306,7 @@ function waitMs(milliseconds: number) {
 }
 
 OnTimer(100)
-  .If(() => Ai.IsActive(Poe2Behavior.AutoFollow)
+  .If(() => Follow.AutoFollowActive === true
     && (Party.Leader?.DistanceToPlayer ?? 0) > 500)
   .Do(async () => {
     Input.KeyDown(Key.Space);
@@ -343,8 +343,8 @@ OnTimer(100)
 ```ts
 OnHotkey(Key.F5).Do(() => {
   // Read the live state through Ai, flip it through the behavior's own named setter.
-  const next: boolean = !Ai.IsEnabled(Poe2Behavior.AutoPickup);
-  SetAutoPickup(next);
+  const next: boolean = !Follow.AutoPickup.Get();
+  Follow.AutoPickup.Set(next);
   Osd.AddFloatingTextAtPlayer(next ? "Auto pickup on" : "Auto pickup off");
 });
 ```
@@ -550,7 +550,7 @@ function readyBannerSlot() {
 OnTimer(250)
   .If(() => {
     // IsEnabled reads the AutoFollow toggle; IsActive also includes the Automation gate.
-    if (!World.Ai.IsEnabled(Poe2Behavior.AutoFollow) || !World.NotInPeacefulArea) {
+    if (!Follow.AutoFollow.Get() || !World.NotInPeacefulArea) {
       return false;
     }
     if (World.IsChatOpen || World.IsInEscapeMenu) return false;

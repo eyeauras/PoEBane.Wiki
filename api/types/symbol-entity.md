@@ -80,6 +80,8 @@ Type: string;
 TryType: string | null;
 ```
 
+Current resolved component-map type; null on incomplete root, roster or component map.
+
 ## Role
 
 ```typescript
@@ -136,6 +138,8 @@ character, class, ascendancy, build, condition, specialization
 TryIsAlive: boolean | null;
 ```
 
+Current Life acquisition verdict; null is unavailable, never a negative witness.
+
 ## IsTargetable
 
 ```typescript
@@ -148,13 +152,20 @@ IsTargetable: boolean;
 TryIsTargetable: boolean | null;
 ```
 
+Current Targetable acquisition verdict; known component absence is false, read failure is null.
+
 ## IsHostile
 
 ```typescript
 IsHostile: boolean | null;
 ```
 
-Hostility as authored by the entity reaction state. A contended/stale row is unknown.
+Native affiliation relation to the local player. Missing/stale facts yield null;
+this does not prove that an effect can hit or damage the player.
+
+**@keywords**
+
+hostility, affiliation, enemy
 
 ## WorldPosition
 
@@ -173,6 +184,20 @@ GridPosition: Vector2;
 ```typescript
 TryGridPosition: Vector2 | null;
 ```
+
+Current complete Positioned snapshot in grid units, or null on unavailable data.
+
+## TryWorldPosition
+
+```typescript
+TryWorldPosition: Vector3 | null;
+```
+
+Current finite world position, or null when the root, roster or Render publication is unavailable.
+
+**@keywords**
+
+position, world, fresh, geometry
 
 ## Distance
 
@@ -206,13 +231,16 @@ distance, world, position, player
 HasLineOfSight: boolean | null;
 ```
 
-Whether the terrain targeting layer has a clear straight line between the player and this
-entity: walls block it, ledges do not. Doors follow the terrain refresh after they open or
-close; skill-created walls are not included. Returns null when terrain or a position is unavailable.
+Whether the game's own target check lets the player target this entity over terrain:
+walls block it, and so do ledges and other ground higher than the line between the
+player and the entity's body height. Doors follow the terrain refresh after they open or
+close; skill-created walls are not included. A shot can still miss for reasons this does
+not model (the skill's own projectile flight). Returns null when the terrain, the player
+or this entity's height facts are unavailable.
 
 **@keywords**
 
-line of sight, visibility, obstacle, wall, targeting
+line of sight, visibility, obstacle, wall, ledge, height, targeting
 
 ## Position
 

@@ -122,8 +122,8 @@ RequiredGlory: number | null;
 Base Glory requirement from active_skill_requires_X_glory; useful for identifying Glory skills.
 NOT the effective threshold or maximum after modifiers: Daresso's Passion, for example, grants 50% less Glory required.
 Do not infer readiness from Glory >= RequiredGlory or treat Glory / RequiredGlory as the UI percentage; use CanBeUsedInUi.
-Zero means the base stat is absent or zero; null means classification is unavailable,
-including an unresolved Stats.dat key or a failed live read needed to classify the skill.
+Zero means the base stat is absent or zero. Null means it is unavailable, including an unresolved
+Stats.dat key, skill stats not read this frame, and a skill the lookup did not find or resolve.
 
 **See also**
 
@@ -311,19 +311,20 @@ skills, summons, identity, deployed
 ## Stats
 
 ```typescript
-Stats: { [id: string]: Stat } & { Has(id: string): boolean };
+Stats: { [id: string]: Stat } & { Has(id: string): boolean } | null;
 ```
 
-All decoded per-skill stats, keyed by stat name (the client's `Stats.dat` key, as held by
-`GameStat.<Name>`), without a selected-stat whitelist.
+All decoded per-skill stats, keyed by stat name (the client's `Stats.dat` key), without a
+selected-stat whitelist.
 Values come from this skill's stats container, not the player's aggregate Stats component.
-Missing entries have Exists=false and Value=0.
+Missing entries have Exists=false and Value=0. Null while the skill's stats are Unknown: not read
+this frame, or the lookup is unresolved. A skill the lookup did not find has an empty map.
 
 **Example**
 
 ```ts
 const stats = World.Skills["dread_banner"].Stats;
-for (const name of Object.keys(stats)) Log(`${name}: ${stats[name].Value}`);
+if (stats) for (const name of Object.keys(stats)) Log(`${name}: ${stats[name].Value}`);
 ```
 
 **@keywords**

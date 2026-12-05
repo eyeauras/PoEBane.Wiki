@@ -1,6 +1,6 @@
 // Requires AutoFollow and a leader with a known distance. Random uses standard JavaScript.
 OnTimer(100)
-  .If(() => Ai.IsActive(Poe2Behavior.AutoFollow)
+  .If(() => Follow.AutoFollowActive === true
     && (Party.Leader?.DistanceToPlayer ?? 0) > 500)
   .Do(() => {
     Input.KeyDown(Key.Space);

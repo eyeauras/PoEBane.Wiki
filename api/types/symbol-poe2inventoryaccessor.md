@@ -22,43 +22,51 @@ interactions.
 IsAvailable: boolean;
 ```
 
-True when the server-side player backpack is readable.
+True when the player backpack was read completely this frame. False while it is Unknown (a read
+fault, an unreadable player block, or no attached game): its retained snapshot is not current.
 
-## HasFreshBackpack
+**@keywords**
 
-```typescript
-HasFreshBackpack: boolean;
-```
-
-False when backpack enumeration retained an older snapshot after a read fault.
+inventory, backpack, available, fresh, readable
 
 ## IsOpen
 
 ```typescript
-IsOpen: boolean;
+IsOpen: boolean | null;
 ```
 
 Requires feature: `PoE.Follow`.
 
-True when the inventory window and player backpack panel are visible.
+True when the inventory window and its backpack panel are visible; null while they are Unknown: not
+loaded, or not read this frame.
+
+**@keywords**
+
+inventory, backpack, window, open, visible
 
 ## CanClickItems
 
 ```typescript
-CanClickItems: boolean;
+CanClickItems: boolean | null;
 ```
 
 Requires feature: `PoE.Follow`.
 
-True when the player backpack is readable and visible enough for item clicks.
+True when the backpack is available, the inventory is open and the camera view is ready; false while
+the inventory is closed; null otherwise (an unready camera view may be an unreadable camera).
+
+**@keywords**
+
+inventory, backpack, click, items, ready
 
 ## HasItemAt
 
 ```typescript
-HasItemAt(x: number, y: number): boolean;
+HasItemAt(x: number, y: number): boolean | null;
 ```
 
-Returns whether a server item occupies the requested backpack cell.
+Returns whether a server item occupies the requested backpack cell; null while the backpack is
+Unknown (not read completely this frame, see IsAvailable).
 
 ## TryGetBackpackClientRect
 
@@ -74,35 +82,37 @@ Rust UI consumers; BindGen owns the structural JS encoding.
 ## Columns
 
 ```typescript
-Columns: number;
+Columns: number | null;
 ```
 
-Number of backpack grid columns (server inventory `Columns`), or 0 when the backpack is unreadable.
+Number of backpack grid columns (server inventory `Columns`); null while the backpack is Unknown.
 
 ## Rows
 
 ```typescript
-Rows: number;
+Rows: number | null;
 ```
 
-Number of backpack grid rows (server inventory `Rows`), or 0 when the backpack is unreadable.
+Number of backpack grid rows (server inventory `Rows`); null while the backpack is Unknown.
 
 ## ItemCount
 
 ```typescript
-ItemCount: number;
+ItemCount: number | null;
 ```
 
-Number of items in the player backpack (server inventory `ItemCount`), or 0 when unreadable.
+Number of items in the player backpack (server inventory `ItemCount`); null while the backpack is
+Unknown.
 
 ## Items
 
 ```typescript
-Items: Poe2BackpackItemInfo[];
+Items: Poe2BackpackItemInfo[] | null;
 ```
 
-Live snapshot of the player backpack items as plain data. Facade-level equivalent of iterating the
-C# `Inventory.Backpack` server inventory; non-clickable/placeholder slots are skipped.
+Live snapshot of the player backpack items as plain data; null while the backpack is Unknown (not
+read completely this frame, see IsAvailable). Facade-level equivalent of iterating the C#
+`Inventory.Backpack` server inventory; non-clickable/placeholder slots are skipped.
 
 ## TryClickItemAt
 

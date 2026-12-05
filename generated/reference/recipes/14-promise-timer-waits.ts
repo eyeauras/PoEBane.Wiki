@@ -4,7 +4,7 @@ function waitMs(milliseconds: number) {
 }
 
 OnTimer(100)
-  .If(() => Ai.IsActive(Poe2Behavior.AutoFollow)
+  .If(() => Follow.AutoFollowActive === true
     && (Party.Leader?.DistanceToPlayer ?? 0) > 500)
   .Do(async () => {
     Input.KeyDown(Key.Space);

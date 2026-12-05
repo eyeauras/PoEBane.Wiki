@@ -10,14 +10,13 @@ editor: markdown
 
 # Script API
 
-API provenance: `eda67f52d3641d4f`.
+API provenance: `6004057cc196c939`.
 
 ## Globals
 
 - [ActionBlocksOrdinarySkill](globals/symbol-actionblocksordinaryskill.md)
 - [ActionState](globals/symbol-actionstate.md)
 - [ActiveWeaponSetIndex](globals/symbol-activeweaponsetindex.md)
-- [Ai](globals/symbol-ai.md)
 - [Ailments](globals/symbol-ailments.md)
 - [AllMonsters](globals/symbol-allmonsters.md)
 - [AllPlayers](globals/symbol-allplayers.md)
@@ -101,15 +100,6 @@ API provenance: `eda67f52d3641d4f`.
 - [Random](globals/symbol-random.md)
 - [ReleaseKey](globals/symbol-releasekey.md)
 - [Rules](globals/symbol-rules.md)
-- [SetAutoAcceptParty](globals/symbol-setautoacceptparty.md)
-- [SetAutoAcceptTrade](globals/symbol-setautoaccepttrade.md)
-- [SetAutoFarm](globals/symbol-setautofarm.md)
-- [SetAutoFollow](globals/symbol-setautofollow.md)
-- [SetAutoPickup](globals/symbol-setautopickup.md)
-- [SetAutoQuest](globals/symbol-setautoquest.md)
-- [SetAutoRevive](globals/symbol-setautorevive.md)
-- [SetAutoStash](globals/symbol-setautostash.md)
-- [SetVoidZoneTracker](globals/symbol-setvoidzonetracker.md)
 - [SinceLastActivation](globals/symbol-sincelastactivation.md)
 - [Skills](globals/symbol-skills.md)
 - [Sleep](globals/symbol-sleep.md)
@@ -159,19 +149,21 @@ API provenance: `eda67f52d3641d4f`.
 - [NetworkMessage](types/symbol-networkmessage.md)
 - [NetworkMessageRuleBuilderContext](types/symbol-networkmessagerulebuildercontext.md)
 - [PlayerActionState](types/symbol-playeractionstate.md)
-- [Poe2AiAccessor](types/symbol-poe2aiaccessor.md)
 - [Poe2AilmentsAccessor](types/symbol-poe2ailmentsaccessor.md)
 - [Poe2AreaAccessor](types/symbol-poe2areaaccessor.md)
 - [Poe2AscendancyIds](types/symbol-poe2ascendancyids.md)
 - [Poe2AutomationAccessor](types/symbol-poe2automationaccessor.md)
 - [Poe2BackpackItemInfo](types/symbol-poe2backpackiteminfo.md)
-- [Poe2Behavior](types/symbol-poe2behavior.md)
 - [Poe2BuffCollectionAccessor](types/symbol-poe2buffcollectionaccessor.md)
 - [Poe2BuffInfo](types/symbol-poe2buffinfo.md)
 - [Poe2BuffsAccessor](types/symbol-poe2buffsaccessor.md)
 - [Poe2CameraAccessor](types/symbol-poe2cameraaccessor.md)
 - [Poe2CharacterClassIds](types/symbol-poe2characterclassids.md)
 - [Poe2ClockAccessor](types/symbol-poe2clockaccessor.md)
+- [Poe2CombatTargetAccessor](types/symbol-poe2combattargetaccessor.md)
+- [Poe2CombatTargetObservation](types/symbol-poe2combattargetobservation.md)
+- [Poe2CombatTargetSubscription](types/symbol-poe2combattargetsubscription.md)
+- [Poe2CombatTargetWriter](types/symbol-poe2combattargetwriter.md)
 - [Poe2CurrentAreaInfo](types/symbol-poe2currentareainfo.md)
 - [Poe2DialogOption](types/symbol-poe2dialogoption.md)
 - [Poe2EntitiesAccessor](types/symbol-poe2entitiesaccessor.md)
@@ -238,6 +230,5 @@ API provenance: `eda67f52d3641d4f`.
 
 - [collection-extensions](extensions/symbol-collection-extensions.md)
 - [fetch-native-classes](extensions/symbol-fetch-native-classes.md)
-- [game-stat-table](extensions/symbol-game-stat-table.md)
 - [native-adapter-factories](extensions/symbol-native-adapter-factories.md)
 

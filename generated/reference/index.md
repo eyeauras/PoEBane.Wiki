@@ -27,8 +27,7 @@ scripts; do not infer API names from another product or an older conversation.
 Use the documentation route supplied by this conversation. Start with recipe filenames or the recipe
 index, read the matching recipe, then look up only unfamiliar declarations. For flask automation,
 `recipes/01-flask-consumption.ts` already covers the timer, HP threshold, readiness, cooldown and use.
-Stop discovery once the example and signatures cover the task. Large tables such as GameStat should
-only be searched for a task that actually needs their entries.
+Stop discovery once the example and signatures cover the task.
 
 When local file access is available, use the supplied absolute reference directory with your file
 read/search tools. Scope searches to recipes first and then the relevant API files. Do not assume a

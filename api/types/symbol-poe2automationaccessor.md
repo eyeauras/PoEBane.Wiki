@@ -14,8 +14,7 @@ editor: markdown
 
 Script-facing surface over the global Automation toggle — `World.Automation` in scripts.
 
-Unlike [`crate::Poe2AiAccessor::Poe2AiAccessor`], this does not address an
-individual HTN behavior. `SetEnabled` queues through the script host-command path so it lands
+`SetEnabled` queues through the script host-command path so it lands
 on the next game-tick boundary; the runtime dispatcher owns the actual mutation.
 
 ## IsEnabled

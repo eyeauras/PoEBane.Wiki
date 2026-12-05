@@ -42,6 +42,19 @@ TryWorldToScreen(worldPosition: Vector3): Vector2 | null;
 TryWorldToClient(worldPosition: Vector3): Vector2 | null;
 ```
 
+## Viewport
+
+```typescript
+readonly Viewport: Vector2 | null;
+```
+
+Current render viewport size in client pixels, sharing the projection publication.
+Null on unavailable, loading or skipped camera/root refresh.
+
+**@keywords**
+
+camera, viewport, projection, current
+
 ## ClientToScreen
 
 ```typescript

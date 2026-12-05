@@ -12,9 +12,8 @@ editor: markdown
 
 [API index](../index.md)
 
-What keeps the player from starting an ordinary skill now: of the causes that hold, the one that lets
-the fewest skills through. Skill readiness (`CanUseSkill`) does not include it; check both before
-pressing.
+One observed cause preventing an ordinary skill from starting now. The reason is not a complete
+admission verdict for dodge, movement or defensive skills. Skill readiness (`CanUseSkill`) is separate.
 
 **@keywords**
 
@@ -34,7 +33,7 @@ No fresh player data this tick, for example while loading; neither busy nor free
 Free = "Free",
 ```
 
-None of these causes blocks an ordinary skill; moving does not.
+The qualified generic start constraints are clear; target and skill readiness remain separate.
 
 ## ActionsInterrupted
 
@@ -60,4 +59,52 @@ UsingAbility = "UsingAbility",
 ```
 
 An action is in progress; dodge and defensive skills may still cancel it.
+
+## NewActionGuard
+
+```typescript
+NewActionGuard = "NewActionGuard",
+```
+
+Native installation guard has not elapsed.
+
+## ActionStartDelay
+
+```typescript
+ActionStartDelay = "ActionStartDelay",
+```
+
+One of the native pre-start delays is positive.
+
+## ActionSpeedZero
+
+```typescript
+ActionSpeedZero = "ActionSpeedZero",
+```
+
+## ActionRequestsBlocked
+
+```typescript
+ActionRequestsBlocked = "ActionRequestsBlocked",
+```
+
+## GamePaused
+
+```typescript
+GamePaused = "GamePaused",
+```
+
+## InvalidEntity
+
+```typescript
+InvalidEntity = "InvalidEntity",
+```
+
+## Displaced
+
+```typescript
+Displaced = "Displaced",
+```
+
+Active displacement needs candidate-specific native movement admission; no global verdict.
 

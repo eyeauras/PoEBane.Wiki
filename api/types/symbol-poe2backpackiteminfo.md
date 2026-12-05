@@ -53,14 +53,26 @@ SizeY: number;
 ## Name
 
 ```typescript
-Name: string;
+Name?: string | null;
 ```
+
+The item's base name; null while its `Base` component is not read this frame.
+
+**@keywords**
+
+backpack, item, name, base
 
 ## IsCorrupted
 
 ```typescript
-IsCorrupted: boolean;
+IsCorrupted?: boolean | null;
 ```
+
+Whether the item is corrupted; null while its `Base` component is not read this frame.
+
+**@keywords**
+
+backpack, item, corrupted, base
 
 ## ItemAddress
 

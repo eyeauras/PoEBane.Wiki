@@ -115,6 +115,18 @@ Clock: Poe2ClockAccessor;
 
 Game tick clock and time conversion helpers.
 
+## CombatTarget
+
+```typescript
+CombatTarget: Poe2CombatTargetAccessor;
+```
+
+Shared combat target and exclusive script selection, independently of movement ownership.
+
+**@keywords**
+
+combat, target, nearest, ownership
+
 ## Input
 
 ```typescript
@@ -198,14 +210,6 @@ Stash: Poe2StashAccessor;
 Requires feature: `PoE.Follow`.
 
 Stash status.
-
-## Ai
-
-```typescript
-Ai: Poe2AiAccessor;
-```
-
-AI behavior registry: HTN toggles (`World.Ai.IsEnabled(Poe2Behavior.AutoFollow)`).
 
 ## Automation
 

@@ -10,7 +10,7 @@ function readyBannerSlot() {
 OnTimer(250)
   .If(() => {
     // IsEnabled reads the AutoFollow toggle; IsActive also includes the Automation gate.
-    if (!World.Ai.IsEnabled(Poe2Behavior.AutoFollow) || !World.NotInPeacefulArea) {
+    if (!Follow.AutoFollow.Get() || !World.NotInPeacefulArea) {
       return false;
     }
     if (World.IsChatOpen || World.IsInEscapeMenu) return false;

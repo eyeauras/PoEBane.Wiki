@@ -12,8 +12,7 @@ editor: markdown
 
 [API index](../index.md)
 
-Live state for one typed hotkey gesture. Clones share one coordinator subscription; dropping
-or stopping the last handle releases its physical registration.
+Live physical state for one typed gesture. Clones share one lease and Stop operation.
 
 ## IsAvailable
 
@@ -21,7 +20,7 @@ or stopping the last handle releases its physical registration.
 IsAvailable: boolean;
 ```
 
-False until the coordinator has delivered the first physical baseline, and after Stop.
+False until the application has delivered a fresh physical sample, and after Stop.
 
 ## IsDown
 
